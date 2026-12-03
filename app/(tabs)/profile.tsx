@@ -126,16 +126,21 @@ export default function ProfileScreen() {
       </CozyCard>
 
       {/* Supabase Cloud Account Card */}
-      {isSupabaseConfigured && (
-        <CozyCard style={{ gap: 10 }}>
-          <View style={styles.rowIcon}>
-            <Cloud size={18} color={palette.primary} />
-            <Text style={[styles.cardTitle, { color: palette.text }]}>
-              {profile.isGuest ? 'Cloud Sync (Sign In / Register)' : 'Cloud Sync Active'}
-            </Text>
-          </View>
+      <CozyCard style={{ gap: 10 }}>
+        <View style={styles.rowIcon}>
+          <Cloud size={18} color={palette.primary} />
+          <Text style={[styles.cardTitle, { color: palette.text }]}>
+            {profile.isGuest ? 'Cloud Sync (Sign In / Register)' : 'Cloud Sync Active'}
+          </Text>
+        </View>
 
-          {profile.isGuest ? (
+        {!isSupabaseConfigured ? (
+          <Text style={[styles.sub, { color: palette.textMuted }]}>
+            Cloud sign-in is disabled in this build because EXPO_PUBLIC_SUPABASE_URL
+            and EXPO_PUBLIC_SUPABASE_ANON_KEY were not set at build time. Add them in
+            Vercel Environment Variables and redeploy.
+          </Text>
+        ) : profile.isGuest ? (
             <>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <CozyButton
@@ -234,8 +239,7 @@ export default function ProfileScreen() {
           {authStatus && (
             <Text style={[styles.sub, { color: palette.primary }]}>{authStatus}</Text>
           )}
-        </CozyCard>
-      )}
+      </CozyCard>
 
       {/* Statistics Grid */}
       <Text style={[styles.sectionTitle, { color: palette.text }]}>Statistics</Text>
